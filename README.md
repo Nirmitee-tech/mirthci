@@ -2,7 +2,7 @@
 
 # MirthCI: CI/CD and Git version control for Mirth Connect and Open Integration Engine
 
-[![ci](https://github.com/Nirmitee-tech/mirthci/actions/workflows/ci.yml/badge.svg)](https://github.com/Nirmitee-tech/mirthci/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![ci](https://github.com/Nirmitee-tech/mirthci/actions/workflows/ci.yml/badge.svg)](https://github.com/Nirmitee-tech/mirthci/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Nirmitee-tech/mirthci)](https://github.com/Nirmitee-tech/mirthci/releases/latest) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 MirthCI is an open source CLI for **Mirth Connect CI/CD**, **Git version control** and automated **channel deployment**. It works the same way with **Open Integration Engine (OIE)**. It puts the engine configuration under source control: channels, code templates, alerts, global scripts and the configuration map. It turns a merge into a safe, repeatable release.
 
@@ -77,14 +77,27 @@ What MirthCI manages today: channels (with their enabled flag, tags and dependen
 
 ## Install
 
-MirthCI needs Go 1.26 or later to build. The result is one file.
+MirthCI is one file. There are three ways to get it.
+
+**1. Download a release.** The [releases page](https://github.com/Nirmitee-tech/mirthci/releases/latest) has archives for Linux, macOS and Windows, for Intel (`amd64`) and ARM (`arm64`) processors. Each release has a `checksums.txt` file, a signature and a build attestation.
 
 ```sh
-go install github.com/Nirmitee-tech/mirthci/cmd/mirthci@latest
+# Linux on Intel. Change the file name for your system.
+curl -sSLO https://github.com/Nirmitee-tech/mirthci/releases/download/v0.1.0/mirthci_0.1.0_linux_amd64.tar.gz
+curl -sSLO https://github.com/Nirmitee-tech/mirthci/releases/download/v0.1.0/checksums.txt
+sha256sum --check --ignore-missing checksums.txt
+tar -xzf mirthci_0.1.0_linux_amd64.tar.gz mirthci
+sudo mv mirthci /usr/local/bin/
 mirthci version
 ```
 
-Or build from a clone:
+**2. Install with Go** (1.26 or later):
+
+```sh
+go install github.com/Nirmitee-tech/mirthci/cmd/mirthci@latest
+```
+
+**3. Build from a clone:**
 
 ```sh
 git clone https://github.com/Nirmitee-tech/mirthci.git
@@ -137,6 +150,10 @@ Rolled back 1 change(s) to the snapshot 20261231T030121.475683000Z.
 ```
 
 ## How it works
+
+![MirthCI architecture diagram for Mirth Connect CI/CD: files in Git, a plan, an approved apply through the REST API, and a comparison with Git](docs/images/mirthci-architecture.png)
+
+The diagram is editable: open [mirthci-architecture.drawio](docs/images/mirthci-architecture.drawio) in draw.io. A [version for a phone screen](docs/images/mirthci-architecture-phone.png) is in the same folder.
 
 MirthCI is built on four ideas.
 
@@ -652,7 +669,7 @@ Planned, in this order. Nothing here is built yet.
 2. **Tests:** send sample messages to a channel and compare the output, lint for scripts, a scan for secrets in files.
 3. **Larger installations:** many servers in one run, an owner per folder, a lock against two releases at once, a signed audit record.
 4. **More of the engine:** the server configuration, keystores, the data pruner, tags as their own files, resources and plugin properties.
-5. **Packaging:** release binaries for Linux, macOS and Windows, a container image and a ready GitHub Action.
+5. **Packaging:** a container image and a ready GitHub Action. Release binaries exist from version 0.1.0.
 
 Open an issue to tell us which one you need first.
 
@@ -669,7 +686,7 @@ make engines-down
 
 The integration suite resets the engines it uses. Never point it at an engine whose content matters.
 
-Contributions are welcome. Before you send a large pull request, open an issue to discuss the change. Include a unit test and an integration test with any change in behavior.
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Release notes are in [CHANGELOG.md](CHANGELOG.md), and the way to report a security problem is in [SECURITY.md](SECURITY.md).
 
 ## Mirth Connect guides and services from Nirmitee
 

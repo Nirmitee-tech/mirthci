@@ -1,0 +1,53 @@
+{
+  "name": "mirthci-architecture",
+  "title": "MirthCI architecture: CI/CD for Mirth Connect and Open Integration Engine",
+  "subtitle": "Git holds the desired state. MirthCI plans the change, applies it with checks, and compares the engine with Git.",
+  "alt": "MirthCI architecture diagram: channels are kept as files in Git, MirthCI validates them, writes a plan, applies the approved plan to Mirth Connect or Open Integration Engine through the REST API, then verifies the engine and can roll back",
+  "caption": "How MirthCI moves a change from Git to the engine. Blue is Git, orange is the plan, green is the apply, purple is proof and undo.",
+  "footer": "MirthCI v0.1, Dec 31, 2026. Tested with Mirth Connect 4.5.2 and Open Integration Engine 4.5.2.",
+  "stages": [
+    {"label": "KEEP IN GIT", "text": "files, not exports", "color": "blue", "from": 1, "to": 1},
+    {"label": "PLAN", "text": "see the change first", "color": "orange", "from": 2, "to": 2},
+    {"label": "APPLY", "text": "approved plan only", "color": "green", "from": 3, "to": 3},
+    {"label": "PROVE", "text": "check, undo", "color": "purple", "from": 4, "to": 4}
+  ],
+  "zones": [
+    {"label": "YOUR TEAM AND PIPELINE", "rows": [1, 1], "color": "grey"},
+    {"label": "MIRTHCI", "rows": [2, 3], "color": "blue"},
+    {"label": "YOUR ENGINES", "note": "Nothing is installed here", "rows": [4, 4], "color": "navy"}
+  ],
+  "nodes": [
+    {"id": "dev", "at": [1, 1], "title": "Developer", "text": "Edits scripts, opens a pull request", "icon": "user", "color": "grey"},
+    {"id": "reviewer", "at": [2, 1], "title": "Reviewer", "text": "Reads the plan and approves it", "icon": "user-check", "color": "grey", "num": 4},
+    {"id": "pipeline", "at": [3, 1], "wide": 2, "title": "CI pipeline", "text": "GitHub Actions, GitLab CI, Jenkins or Azure DevOps runs the commands", "icon": "workflow", "color": "grey"},
+    {"id": "repo", "at": [1, 2], "title": "Git repository", "text": "Channels, templates, alerts and scripts as files", "icon": "git-branch", "kind": "store", "num": 1},
+    {"id": "import", "at": [1, 3], "half": "left", "title": "import", "text": "Engine to files"},
+    {"id": "validate", "at": [1, 3], "half": "right", "title": "validate", "text": "Checks files", "num": 2},
+    {"id": "planfile", "at": [2, 2], "title": "Plan file", "text": "Each step and the full content to write", "icon": "file-text", "kind": "store"},
+    {"id": "plan", "at": [2, 3], "title": "plan", "text": "Compares the files with the engine", "icon": "git-compare", "num": 3},
+    {"id": "checks", "at": [3, 2], "title": "Checks before any write", "items": ["Stale plan is refused", "Deletes need a flag", "Snapshot is taken first"], "icon": "shield-check", "num": 5},
+    {"id": "apply", "at": [3, 3], "title": "apply", "text": "Saves in order, then deploys channels", "icon": "rocket", "num": 6},
+    {"id": "rollback", "at": [4, 2], "title": "rollback", "text": "Restores the snapshot from before the last apply", "icon": "undo-2"},
+    {"id": "verify", "at": [4, 3], "title": "verify and drift", "text": "Compares the engine with Git and with the last release", "icon": "search", "num": 7},
+    {"id": "engine", "at": [1, 4], "wide": 4, "title": "Mirth Connect or Open Integration Engine", "text": "Dev, test and production servers, reached through the engine's own REST API", "icon": "server", "kind": "system"}
+  ],
+  "arrows": [
+    {"from": "dev", "to": "repo", "label": "pull request"},
+    {"from": "engine", "to": "import", "label": "reads"},
+    {"from": "import", "to": "repo"},
+    {"from": "repo", "to": "validate"},
+    {"from": "validate", "to": "plan"},
+    {"from": "engine", "to": "plan", "label": "reads"},
+    {"from": "plan", "to": "planfile"},
+    {"from": "planfile", "to": "reviewer", "label": "review"},
+    {"from": "planfile", "to": "checks", "label": "approved"},
+    {"from": "pipeline", "to": "checks"},
+    {"from": "checks", "to": "apply"},
+    {"from": "apply", "to": "engine", "label": "save, deploy"},
+    {"from": "engine", "to": "verify", "label": "reads"},
+    {"from": "verify", "to": "rollback", "style": "dashed", "label": "if wrong"},
+    {"from": "rollback", "to": "checks", "style": "dashed"}
+  ],
+  "base": {"label": "IN EVERY STEP", "items": ["One binary", "JSON report", "Exit codes 0, 1, 2", "No stored password"], "inside": false},
+  "legend": {"solid": "Main path", "dashed": "Only when a release must be undone"}
+}

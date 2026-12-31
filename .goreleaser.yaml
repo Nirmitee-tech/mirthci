@@ -1,0 +1,49 @@
+version: 2
+
+project_name: mirthci
+
+builds:
+  - id: mirthci
+    main: ./cmd/mirthci
+    binary: mirthci
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X github.com/Nirmitee-tech/mirthci/internal/cli.Version={{.Version}}
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: mirthci
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - CHANGELOG.md
+      - SECURITY.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+# One SPDX SBOM per archive, made by syft (syft must be on PATH).
+sboms:
+  - artifacts: archive
+
+changelog:
+  disable: true
+
+release:
+  github:
+    owner: Nirmitee-tech
+    name: mirthci
+  header: |
+    See [CHANGELOG.md](https://github.com/Nirmitee-tech/mirthci/blob/main/CHANGELOG.md) for what this release holds.
+    To install, download the archive for your system, check it against `checksums.txt`, and put `mirthci` on your PATH.
