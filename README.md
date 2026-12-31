@@ -2,6 +2,8 @@
 
 # MirthCI: CI/CD and Git version control for Mirth Connect and Open Integration Engine
 
+[![ci](https://github.com/Nirmitee-tech/mirthci/actions/workflows/ci.yml/badge.svg)](https://github.com/Nirmitee-tech/mirthci/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
 MirthCI is an open source CLI for **Mirth Connect CI/CD**, **Git version control** and automated **channel deployment**. It works the same way with **Open Integration Engine (OIE)**. It puts the engine configuration under source control: channels, code templates, alerts, global scripts and the configuration map. It turns a merge into a safe, repeatable release.
 
 Git holds what the engine must look like. MirthCI shows every change before it happens and applies only that change. It compares the managed configuration on the engine with Git, finds changes made outside a release, and can undo the last release.
@@ -553,7 +555,7 @@ What "tested" covers:
 - refusal of a stale plan, and of deletes without the flag.
 - one-line errors for a wrong password, a wrong URL and an engine that is down.
 
-Not tested yet, so treat as unknown: clustered engines, servers with thousands of channels, engines with commercial or custom plugins, and Windows as the machine that runs MirthCI. Fields MirthCI does not know pass through unchanged, and a unit test covers that. No test ran against an engine with such a plugin.
+Not tested yet, so treat as unknown: clustered engines, servers with thousands of channels, and engines with commercial or custom plugins. The unit tests pass on Linux, macOS and Windows. The engine suite runs on Linux only. Fields MirthCI does not know pass through unchanged, and a unit test covers that. No test ran against an engine with such a plugin.
 
 ## Limits
 
