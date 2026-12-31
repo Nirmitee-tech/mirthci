@@ -1,0 +1,16 @@
+<map>
+  <entry>
+    <string>lab.host</string>
+    <com.mirth.connect.util.ConfigurationProperty>
+      <value>lab.internal</value>
+      <comment>Lab system host</comment>
+    </com.mirth.connect.util.ConfigurationProperty>
+  </entry>
+  <entry>
+    <string>adt.port</string>
+    <com.mirth.connect.util.ConfigurationProperty>
+      <value>6661</value>
+      <comment></comment>
+    </com.mirth.connect.util.ConfigurationProperty>
+  </entry>
+</map>

@@ -1,0 +1,26 @@
+<list>
+  <codeTemplate version="4.5.2">
+    <id>44444444-4444-4444-8444-444444444444</id>
+    <name>formatDate</name>
+    <revision>1</revision>
+    <lastModified>
+      <time>1798684474665</time>
+      <timezone>Etc/UTC</timezone>
+    </lastModified>
+    <contextSet>
+      <delegate>
+        <contextType>DESTINATION_FILTER_TRANSFORMER</contextType>
+        <contextType>SOURCE_FILTER_TRANSFORMER</contextType>
+      </delegate>
+    </contextSet>
+    <properties class="com.mirth.connect.model.codetemplates.BasicCodeTemplateProperties">
+      <type>FUNCTION</type>
+      <code>/**
+	Formats a date. Uses &quot;quotes&quot; &amp; &apos;apostrophes&apos;.
+*/
+function formatDate(d) {
+	return d &lt; 10 ? &apos;0&apos; + d : &apos;&apos; + d;
+}</code>
+    </properties>
+  </codeTemplate>
+</list>

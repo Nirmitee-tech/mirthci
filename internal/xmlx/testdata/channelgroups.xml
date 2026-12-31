@@ -1,0 +1,18 @@
+<list>
+  <channelGroup version="4.5.2">
+    <id>33333333-3333-4333-8333-333333333333</id>
+    <name>Admissions</name>
+    <revision>1</revision>
+    <lastModified>
+      <time>1798684487960</time>
+      <timezone>Etc/UTC</timezone>
+    </lastModified>
+    <description>ADT feeds</description>
+    <channels>
+      <channel version="4.5.2">
+        <id>11111111-1111-4111-8111-111111111111</id>
+        <revision>0</revision>
+      </channel>
+    </channels>
+  </channelGroup>
+</list>

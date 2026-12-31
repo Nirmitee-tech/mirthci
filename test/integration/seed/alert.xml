@@ -1,0 +1,26 @@
+<alertModel version="4.5.2">
+  <id>66666666-6666-4666-8666-666666666666</id>
+  <name>Any error</name>
+  <enabled>false</enabled>
+  <trigger class="defaultTrigger" version="4.5.2">
+    <alertChannels version="4.5.2">
+      <newChannelSource>true</newChannelSource>
+      <newChannelDestination>true</newChannelDestination>
+      <enabledChannels/>
+      <disabledChannels/>
+      <partialChannels/>
+    </alertChannels>
+    <errorEventTypes>
+      <errorEventType>ANY</errorEventType>
+    </errorEventTypes>
+    <regex></regex>
+  </trigger>
+  <actionGroups>
+    <alertActionGroup version="4.5.2">
+      <actions/>
+      <subject>Engine error</subject>
+      <template>${error}</template>
+    </alertActionGroup>
+  </actionGroups>
+  <properties/>
+</alertModel>
