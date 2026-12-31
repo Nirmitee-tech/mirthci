@@ -1,0 +1,6 @@
+bin/
+cover.out
+cover.nofake.out
+.cover/
+.DS_Store
+dist/
