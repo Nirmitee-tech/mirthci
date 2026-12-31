@@ -361,7 +361,7 @@ func TestFailures(t *testing.T) {
 	b.fails("is not expected here", "verify", "extra")
 	b.fails("give one plan file", "apply")
 	b.fails("give one plan file", "apply", "a.json", "b.json")
-	b.fails("no such file", "apply", b.path("missing.json"))
+	b.fails("does not exist", "apply", b.path("missing.json"))
 	if r := b.run("verify", "--bogus"); r.code != ExitFailed {
 		t.Errorf("unknown flag: exit %d", r.code)
 	}

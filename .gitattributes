@@ -1,0 +1,2 @@
+# Test data must stay byte for byte as the engine wrote it, so Git must not change line ends.
+* -text

@@ -463,6 +463,9 @@ func cmdApply(c *command, args []string) error {
 		return errors.New("give one plan file: mirthci apply plan.json")
 	}
 	p, err := plan.Read(rest[0])
+	if errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("the plan file %s does not exist", rest[0])
+	}
 	if err != nil {
 		return err
 	}
