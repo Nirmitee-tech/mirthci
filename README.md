@@ -692,6 +692,10 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Releas
 
 MirthCI is built by [Nirmitee](https://nirmitee.io/?utm_source=github&utm_medium=readme&utm_campaign=mirthci). Our team has built more than 350 interfaces on Mirth Connect.
 
+Related tool:
+
+- [MirthPulse](https://github.com/Nirmitee-tech/mirthpulse): a Prometheus exporter and Grafana dashboard for Mirth Connect and Open Integration Engine. Run `mirthpulse check` after a release to see whether the engine is healthy.
+
 Guides:
 
 - [Mirth Connect REST API deployment guide](https://nirmitee.io/blog/mirth-connect-rest-api-gotchas-channel-deployment-automation/?utm_source=github&utm_medium=readme&utm_campaign=mirthci): the API calls behind channel deployment automation, and where they surprise you.
