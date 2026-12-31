@@ -145,6 +145,13 @@ var unordered = map[string]bool{
 // the last editor, because the engine changes those on each save.
 func Canonical(kind Kind, src *xmlx.Node) (Object, error) {
 	n := src.Clone()
+	// Write text the way the engine does, so a file a person typed with a plain
+	// quote compares equal to the engine's copy with &apos;.
+	n.Walk(func(x *xmlx.Node, _ []*xmlx.Node) {
+		if len(x.Children) == 0 && x.Text != "" {
+			x.Text = xmlx.Escape(xmlx.Unescape(x.Text))
+		}
+	})
 	o := Object{Kind: kind}
 	switch kind {
 	case Globals:
