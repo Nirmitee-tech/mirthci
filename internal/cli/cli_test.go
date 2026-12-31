@@ -3,6 +3,7 @@ package cli
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -526,5 +527,51 @@ func TestInitKeepsExistingFilesAndFailsCleanly(t *testing.T) {
 	}
 	if code := Run([]string{"init", "stray"}, &out, &errOut, os.Getenv); code != ExitFailed {
 		t.Error("init with a stray argument did not fail")
+	}
+}
+
+// The README is the manual. It must name every command, every flag and every
+// key of the environment file, so the manual cannot fall behind the program.
+// This checks that the names are present. It does not check that the text
+// about them is right.
+func TestReadmeNamesEveryCommandFlagAndSetting(t *testing.T) {
+	raw, err := os.ReadFile("../../README.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	readme := string(raw)
+	for name := range commands {
+		if !strings.Contains(readme, "### `mirthci "+name+"`") {
+			t.Errorf("README has no section for the command %q", name)
+		}
+		var out, errOut bytes.Buffer
+		Run([]string{name, "-h"}, &out, &errOut, os.Getenv)
+		for _, line := range strings.Split(errOut.String(), "\n") {
+			if strings.HasPrefix(line, "  -") {
+				flagName := strings.Fields(line)[0][1:]
+				if !strings.Contains(readme, "`--"+flagName) {
+					t.Errorf("README does not document --%s of %q", flagName, name)
+				}
+			}
+		}
+	}
+	for _, key := range []string{"server", "username", "password_env", "insecure_tls", "config_map"} {
+		if !strings.Contains(readme, "| `"+key+"` |") {
+			t.Errorf("README does not document the env.yaml key %q", key)
+		}
+	}
+	// A key the program accepts must be in the list above.
+	dir := t.TempDir()
+	Run([]string{"init", "--dir", dir}, io.Discard, io.Discard, os.Getenv)
+	env, _ := os.ReadFile(filepath.Join(dir, "environments", "dev", "env.yaml"))
+	for _, line := range strings.Split(string(env), "\n") {
+		if key, _, ok := strings.Cut(line, ":"); ok && !strings.HasPrefix(line, "#") && !strings.Contains(readme, "| `"+key+"` |") {
+			t.Errorf("init writes the key %q, and the README does not document it", key)
+		}
+	}
+	for _, code := range []string{"| 0 |", "| 1 |", "| 2 |"} {
+		if !strings.Contains(readme, code) {
+			t.Errorf("README does not document exit code row %s", code)
+		}
 	}
 }
